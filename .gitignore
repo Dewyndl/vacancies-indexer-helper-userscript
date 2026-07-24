@@ -1,0 +1,6 @@
+.gitfaker.json
+.gitfaker-state.json
+node_modules/
+dist/
+coverage/
+.DS_Store

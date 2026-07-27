@@ -30,4 +30,8 @@ function download(filename: string, content: string): void { const link = docume
 export function start(): void { show(); observer = new MutationObserver(() => show()); observer.observe(document.documentElement, { childList: true, subtree: true }); window.addEventListener('popstate', show); }
 export function stop(): void { observer?.disconnect(); window.removeEventListener('popstate', show); document.getElementById('vh-root')?.remove(); }
 
+const originalPushState = history.pushState;
+history.pushState = function (...args) { originalPushState.apply(this, args); window.dispatchEvent(new Event('vh:navigation')); };
+window.addEventListener('vh:navigation', show);
+
 if (typeof window !== 'undefined' && typeof document !== 'undefined') start();

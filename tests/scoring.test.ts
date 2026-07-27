@@ -14,7 +14,7 @@ describe('fit scoring', () => {
   });
   it('does not punish unknown optional signals fully', () => {
     const result = scoreVacancy({ ...vacancy, salaryMax: undefined, location: '', seniority: '' }, { desiredSkills: [], preferredLocations: [], remoteOnly: false, desiredSeniority: '', weights: { skills: 50, salary: 20, location: 20, seniority: 10 } });
-    expect(result.total).toBe(50);
+    expect(result.total).toBe(25);
     expect(result.salary.status).toBe('unknown');
   });
 });

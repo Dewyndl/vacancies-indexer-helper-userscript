@@ -17,4 +17,9 @@ export function saveState(state: StoredState): void { storage().setItem(STORAGE_
 export function saveRecord(record: VacancyRecord): StoredState { const state = loadState(); state.records[normaliseKey(record.vacancy.sourceUrl)] = record; saveState(state); return state; }
 export function getRecord(url: string): VacancyRecord | undefined { return loadState().records[normaliseKey(url)]; }
 export function exportState(): string { return JSON.stringify(loadState(), null, 2); }
+export function exportCsv(): string {
+  const quote = (value: string) => `"${value.replace(/"/g, '""')}"`;
+  const rows = [['url', 'title', 'company', 'score', 'tag', 'note', 'updatedAt'], ...Object.values(loadState().records).map((record) => [record.vacancy.sourceUrl, record.vacancy.title, record.vacancy.company, String(record.score.total), record.tag, record.note, record.updatedAt])];
+  return rows.map((row) => row.map(quote).join(',')).join('\n');
+}
 export { STORAGE_KEY };

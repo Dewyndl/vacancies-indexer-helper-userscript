@@ -1,5 +1,5 @@
 import { getAdapter } from './adapters';
-import { getRecord, exportState, saveRecord, loadState } from './storage';
+import { getRecord, exportState, exportCsv, saveRecord, loadState } from './storage';
 import { scoreVacancy } from './scoring';
 import { mountPanel } from './ui/panel';
 
@@ -22,7 +22,7 @@ function show(): void {
   lastUrl = location.href;
   const vacancy = getAdapter(location.href).extract(document, location.href);
   const state = loadState();
-  mountPanel(vacancy, scoreVacancy(vacancy, state.settings), getRecord(location.href), { onSave: saveRecord, onExport: () => download('vacancies-helper.json', exportState()), onClose: () => document.getElementById('vh-root')?.remove() });
+  mountPanel(vacancy, scoreVacancy(vacancy, state.settings), getRecord(location.href), { onSave: saveRecord, onExport: () => download('vacancies-helper.csv', exportCsv()), onClose: () => document.getElementById('vh-root')?.remove() });
 }
 
 function download(filename: string, content: string): void { const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([content], { type: 'application/json' })); link.download = filename; link.click(); URL.revokeObjectURL(link.href); }

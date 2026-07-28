@@ -1,5 +1,7 @@
 # Vacancies Helper
 
+[![CI](https://github.com/Dewyndl/vacancies-indexer-helper-userscript/actions/workflows/ci.yml/badge.svg)](https://github.com/Dewyndl/vacancies-indexer-helper-userscript/actions/workflows/ci.yml)
+
 Vacancies Helper is a local-first browser userscript for evaluating vacancy pages you already opened. It extracts visible vacancy details, explains a configurable fit score, and keeps a private follow-up tracker in browser storage.
 
 ## Install

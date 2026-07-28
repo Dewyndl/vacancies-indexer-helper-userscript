@@ -24,7 +24,7 @@ export function mountPanel(vacancy: Vacancy, score: ScoreExplanation, existing: 
     <div class="vh-section"><h3>Missing skills</h3>${list(score.skills.missing, 'No missing configured skills.')}</div>
     <div class="vh-section"><h3>Follow-up note</h3><textarea class="vh-note" placeholder="Private note">${escapeHtml(record.note)}</textarea></div>
     <div class="vh-section"><h3>Checklist</h3>${list(record.checklist, 'No checklist items.')}</div>
-    <div class="vh-actions"><select class="vh-tag" aria-label="Vacancy tag">${(['unreviewed','shortlist','consider','archive'] as VacancyTag[]).map((tag) => `<option ${record.tag === tag ? 'selected' : ''}>${tag}</option>`).join('')}</select><button class="vh-button primary vh-save">Save locally</button><button class="vh-button vh-export">Export JSON</button></div>
+    <div class="vh-actions"><select class="vh-tag" aria-label="Vacancy tag">${(['unreviewed','shortlist','consider','archive'] as VacancyTag[]).map((tag) => `<option ${record.tag === tag ? 'selected' : ''}>${tag}</option>`).join('')}</select><button class="vh-button primary vh-save">Save locally</button><button class="vh-button vh-export">Export CSV</button></div>
   </section>`;
   root.addEventListener('click', (event) => { const target = event.target as HTMLElement; if (target.closest('.vh-close')) callbacks.onClose(); if (target.closest('.vh-export')) callbacks.onExport(); if (target.closest('.vh-save')) { record.note = (shadow.querySelector('.vh-note') as HTMLTextAreaElement).value; record.tag = (shadow.querySelector('.vh-tag') as HTMLSelectElement).value as VacancyTag; record.updatedAt = new Date().toISOString(); callbacks.onSave(record); } });
   document.body.append(root);

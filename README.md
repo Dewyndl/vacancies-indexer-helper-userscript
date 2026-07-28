@@ -17,7 +17,7 @@ The script is currently published as a development build. For a production relea
 - Uses a generic adapter that works with common headings and class/data attributes.
 - Calculates a score out of 100 from skills, salary, location, and seniority.
 - Shows matched and missing configured skills and the status of each other signal.
-- Lets you tag a vacancy, write a private note, save a follow-up checklist, and export the local state as JSON.
+- Lets you tag a vacancy, write a private note, save a follow-up checklist, and explicitly export the tracker as CSV.
 - Re-evaluates the page after SPA DOM and history navigation changes.
 
 ## Privacy and safety

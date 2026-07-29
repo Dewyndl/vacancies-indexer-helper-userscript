@@ -22,7 +22,7 @@ The script is currently published as a development build. For a production relea
 
 ## Privacy and safety
 
-There are no network requests in the default implementation. Page content is read only from the tab where the script runs and saved with `localStorage`. The script does not auto-apply, send messages, bypass anti-bot controls, scrape at scale, or hide activity. The JSON export is explicit and initiated by the user.
+There are no network requests in the default implementation. Page content is read only from the tab where the script runs and saved with `localStorage`. The script does not auto-apply, send messages, bypass anti-bot controls, scrape at scale, or hide activity. The CSV export is explicit and initiated by the user.
 
 No secrets or API keys are embedded. An eventual user-owned endpoint export must be added as an explicit opt-in adapter and should disclose its destination before sending anything.
 

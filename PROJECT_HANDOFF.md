@@ -2,7 +2,7 @@
 
 ## Delivered
 
-The repository contains a TypeScript browser userscript, a Vite package build, a generic vacancy DOM adapter, transparent scoring, local persistence, a Shadow DOM overlay, SPA navigation handling, synthetic fixture tests, and this documentation.
+The repository contains a TypeScript browser userscript, a Vite package build, generic and hh.ru vacancy DOM adapters, transparent scoring, local persistence, a Shadow DOM overlay, SPA navigation handling, synthetic fixture tests, and this documentation.
 
 ## Architecture
 

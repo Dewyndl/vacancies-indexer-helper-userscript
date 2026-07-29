@@ -2,6 +2,7 @@ import { getAdapter } from './adapters';
 import { getRecord, exportState, exportCsv, saveRecord, loadState } from './storage';
 import { scoreVacancy } from './scoring';
 import { mountPanel } from './ui/panel';
+import { VERSION } from './version';
 
 // ==UserScript==
 // @name         Vacancies Helper
@@ -15,6 +16,7 @@ import { mountPanel } from './ui/panel';
 // ==/UserScript==
 
 let lastUrl = '';
+void VERSION;
 let observer: MutationObserver | undefined;
 
 function show(): void {

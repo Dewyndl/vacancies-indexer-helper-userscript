@@ -16,7 +16,8 @@ export function scoreVacancy(vacancy: Vacancy, settings: FitSettings): ScoreExpl
   const location = locationStatus === 'matches' ? settings.weights.location : locationStatus === 'unknown' ? Math.round(settings.weights.location / 2) : 0;
   const seniorityStatus = !vacancy.seniority || !settings.desiredSeniority ? 'unknown' : contains(vacancy.seniority, settings.desiredSeniority) ? 'matches' : 'different';
   const seniority = seniorityStatus === 'matches' ? settings.weights.seniority : seniorityStatus === 'unknown' ? Math.round(settings.weights.seniority / 2) : 0;
-  return { total: skills + salary + location + seniority, skills: { matched, missing, points: skills }, salary: { status: salaryStatus, points: salary }, location: { status: locationStatus, points: location }, seniority: { status: seniorityStatus, points: seniority } };
+  const total = Math.min(100, Math.max(0, skills + salary + location + seniority));
+  return { total, skills: { matched, missing, points: skills }, salary: { status: salaryStatus, points: salary }, location: { status: locationStatus, points: location }, seniority: { status: seniorityStatus, points: seniority } };
 }
 
 export const defaultSettings: FitSettings = {

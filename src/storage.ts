@@ -11,7 +11,7 @@ function storage(): Storage | { getItem(key: string): string | null; setItem(key
 
 export function emptyState(): StoredState { return { version: 1, settings: structuredClone(defaultSettings), records: {} }; }
 export function loadState(): StoredState {
-  try { const value = storage().getItem(STORAGE_KEY); return value ? { ...emptyState(), ...JSON.parse(value) } : emptyState(); } catch { return emptyState(); }
+  try { const value = storage().getItem(STORAGE_KEY); const parsed = value ? JSON.parse(value) : {}; return { ...emptyState(), ...parsed, settings: { ...defaultSettings, ...(parsed.settings ?? {}), weights: { ...defaultSettings.weights, ...(parsed.settings?.weights ?? {}) } }, records: parsed.records ?? {} }; } catch { return emptyState(); }
 }
 export function saveState(state: StoredState): void { storage().setItem(STORAGE_KEY, JSON.stringify(state)); }
 export function saveRecord(record: VacancyRecord): StoredState { const state = loadState(); state.records[normaliseKey(record.vacancy.sourceUrl)] = record; saveState(state); return state; }

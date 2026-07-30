@@ -43,6 +43,8 @@ npm run build
 
 Fixtures in `tests/` contain synthetic, non-sensitive vacancy HTML. The build output is intentionally ignored by Git; regenerate it with `npm run build`.
 
+If the panel does not appear, confirm the userscript manager is enabled, reload after rebuilding, and inspect the page console for a content-security or DOM issue. The helper expects a normal document body and cannot inspect closed shadow roots.
+
 ## Data model
 
 State is stored under `vacancies-helper/state` with version `1`. It contains `settings` and URL-keyed `records`. Records include the extracted vacancy, score explanation, tag, note, checklist, and update timestamp. Clearing site data removes the tracker.

@@ -15,6 +15,8 @@ import { VERSION } from './version';
 // @run-at       document-idle
 // ==/UserScript==
 
+// This script intentionally has no GM network or privileged storage grants.
+
 let lastUrl = '';
 void VERSION;
 let observer: MutationObserver | undefined;

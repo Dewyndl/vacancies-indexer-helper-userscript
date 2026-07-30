@@ -2,6 +2,7 @@
   "name": "vacancies-indexer-helper-userscript",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": ">=20" },
   "description": "A local-first vacancy evaluation helper for browser userscripts.",
   "type": "module",
   "scripts": {

@@ -6,7 +6,7 @@
   "description": "A local-first vacancy evaluation helper for browser userscripts.",
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && node scripts/add-metadata.mjs",
     "dev": "vite build --watch",
     "test": "vitest run",
     "test:watch": "vitest",
